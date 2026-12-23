@@ -1,0 +1,25 @@
+{
+  "name": "mote",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MOTE - a small living planet you can walk on and break, drawn by code in the browser.",
+  "license": "MIT",
+  "author": "Ediz Ege Mercan",
+  "homepage": "https://lab.edizegemercan.com/play/mote/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EddizEge/mote.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node tools/scripts/governor-test.mjs && node tools/scripts/card-test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.3.7"
+  }
+}
