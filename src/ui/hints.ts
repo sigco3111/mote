@@ -12,26 +12,26 @@ interface Tip { id: string; at: string; text(tool: ToolId): string; when(s: Seen
 
 const k = (t: string): string => `<kbd class="key">${t}</kbd>`, dot = '<i>·</i>';
 const DEED: Record<ToolId, string> = {
-  meteor: 'call down a meteor', volcano: 'raise a volcano', twister: 'let a twister loose', storm: 'gather a storm', wave: 'call a great wave', hole: 'open a black hole', life: 'make everything grow', mend: 'turn back time', feast: 'light up the night',
-  raise: 'raise the land', dig: 'sink the land', rain: 'let it rain', seed: 'plant trees',
+  meteor: '운석 떨어뜨리기', volcano: '화산 만들기', twister: '회오리 일으키기', storm: '폭풍 일으키기', wave: '거대한 파도 일으키기', hole: '블랙홀 열기', life: '생명 되살리기', mend: '시간 되감기', feast: '밤하늘 밝히기',
+  raise: '땅 높이기', dig: '땅 낮추기', rain: '비 내리기', seed: '나무 심기',
 };
 const TIPS: Tip[] = [
-  { id: 'move', at: 'stick', text: () => 'Drag here to walk', when: () => true, done: (s) => s.walked > 4 },
-  { id: 'look', at: 'look', text: () => 'Drag here to look around', when: () => true, done: (s) => s.looked > 0.5 },
-  { id: 'power', at: 'cast', text: (t) => `Aim with the middle of the screen, ${/^(twister|storm|hole|raise|dig)$/.test(t) ? 'hold' : 'press'} to ${t === 'meteor' ? 'drop a meteor' : DEED[t]}`, when: () => true, done: (s) => s.used > 0 },
-  { id: 'down', at: 'down', text: () => 'Hold to come down', when: (s) => s.aloft > 4, done: (s) => s.dived > 0.2 || s.back > 0 },
-  { id: 'fly', at: 'jump', text: () => 'Tap to jump, hold to fly', when: (s) => s.aloft === 0 && s.ground > 12, done: (s) => s.back > 0 || s.aloft > 1.5 },
-  { id: 'zoom', at: 'away', text: () => 'Slide up to see the whole planet', when: (s) => s.ground > 18, done: (s) => s.zoom > 0.45 },
-  { id: 'size', at: 'size', text: () => 'Slide for bigger powers', when: (s) => s.used > 0, done: (s) => s.sized },
+  { id: 'move', at: 'stick', text: () => '여기를 끌어서 이동하세요', when: () => true, done: (s) => s.walked > 4 },
+  { id: 'look', at: 'look', text: () => '여기를 끌어서 시점을 바꾸세요', when: () => true, done: (s) => s.looked > 0.5 },
+  { id: 'power', at: 'cast', text: (t) => `화면 중앙으로 조준하고 ${/^(twister|storm|hole|raise|dig)$/.test(t) ? '버튼 길게 누르기' : '버튼 누르기'}: ${DEED[t]}`, when: () => true, done: (s) => s.used > 0 },
+  { id: 'down', at: 'down', text: () => '길게 눌러 아래로 내려가세요', when: (s) => s.aloft > 4, done: (s) => s.dived > 0.2 || s.back > 0 },
+  { id: 'fly', at: 'jump', text: () => '짧게 누르면 점프, 길게 누르면 비행', when: (s) => s.aloft === 0 && s.ground > 12, done: (s) => s.back > 0 || s.aloft > 1.5 },
+  { id: 'zoom', at: 'away', text: () => '위로 밀면 행성 전체가 보여요', when: (s) => s.ground > 18, done: (s) => s.zoom > 0.45 },
+  { id: 'size', at: 'size', text: () => '밀어서 능력 크기를 키우세요', when: (s) => s.used > 0, done: (s) => s.sized },
 ];
 /** Six sentences are all a visitor ever gets, the best one first: a power, its size, move, fly, down, leave. The rest is in the menu. */
 const HINTS: Hint[] = [
-  { id: 'power', text: (_, t) => `Click anywhere to ${DEED[t]}`, when: () => true, done: (s) => s.used > 0 },
-  { id: 'size', text: () => `Hold ${k('T')} and scroll: bigger or smaller powers`, when: (s) => s.used > 0, done: (s) => s.sized },
-  { id: 'move', text: (h) => `${k('W')}${k('A')}${k('S')}${k('D')} to walk ${dot} ${h === 'held' ? 'mouse' : /\bOPR\//.test(navigator.userAgent) ? 'wheel button or screen edge' : 'right button or screen edge'} to look`, when: () => true, done: (s) => s.walked > 5 },
-  { id: 'down', text: () => `${k('C')} to come down`, when: (s) => s.aloft > 4, done: (s) => s.dived > 0.2 || s.back > 0 }, // also for whoever hangs in the air by accident
-  { id: 'fly', text: () => `Hold ${k('Space')} to fly, ${k('C')} to come down`, when: (s) => s.aloft === 0 && s.ground > 14, done: (s) => s.back > 0 },
-  { id: 'zoom', text: () => 'Scroll out to see your whole planet', when: (s) => s.ground > 26, done: (s) => s.zoom > 0.45 },
+  { id: 'power', text: (_, t) => `클릭해서 능력 사용: ${DEED[t]}`, when: () => true, done: (s) => s.used > 0 },
+  { id: 'size', text: () => `${k('T')}를 누른 채 휠로 능력 크기 조절`, when: (s) => s.used > 0, done: (s) => s.sized },
+  { id: 'move', text: (h) => `${k('W')}${k('A')}${k('S')}${k('D')} 이동 ${dot} ${h === 'held' ? '마우스' : /\bOPR\//.test(navigator.userAgent) ? '휠 버튼 또는 화면 가장자리' : '오른쪽 버튼 또는 화면 가장자리'}로 시점 이동`, when: () => true, done: (s) => s.walked > 5 },
+  { id: 'down', text: () => `${k('C')}로 아래로 내려가기`, when: (s) => s.aloft > 4, done: (s) => s.dived > 0.2 || s.back > 0 }, // also for whoever hangs in the air by accident
+  { id: 'fly', text: () => `${k('Space')}를 길게 눌러 비행, ${k('C')}로 내려가기`, when: (s) => s.aloft === 0 && s.ground > 14, done: (s) => s.back > 0 },
+  { id: 'zoom', text: () => '휠을 뒤로 굴리면 행성 전체가 보여요', when: (s) => s.ground > 26, done: (s) => s.zoom > 0.45 },
 ];
 
 /** quiet: the picture belongs to something else now. dives: the way down is being asked for. */

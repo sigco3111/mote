@@ -3,16 +3,16 @@ import { card } from '../perf/card';
 import { el } from './dom';
 
 export function infoBox(root: HTMLElement): void {
-  const box = el('div', { id: 'info' }, '<pre></pre><button type="button">Copy</button>', root), text = box.firstElementChild as HTMLElement, copy = box.lastElementChild as HTMLButtonElement;
+  const box = el('div', { id: 'info' }, '<pre></pre><button type="button">복사</button>', root), text = box.firstElementChild as HTMLElement, copy = box.lastElementChild as HTMLButtonElement;
   const frames: Array<[at: number, ms: number]> = []; let last = 0, moving = true;
-  const s = (ms: number): string => (ms ? `${(ms / 1000).toFixed(1)} s` : 'not yet');
+  const s = (ms: number): string => (ms ? `${(ms / 1000).toFixed(1)} s` : '아직 없음');
   const report = (): string => {
     const now = performance.now(), n = card.now, five = frames.filter((f) => now - f[0] < 5000), one = five.filter((f) => now - f[0] < 1000), rate = (a: typeof five): string => (a.length ? (1000 / (a.reduce((x, f) => x + f[1], 0) / a.length)).toFixed(a.length < 12 ? 1 : 0) : '0');
     return [
-      `card     ${card.name || 'unknown'}`,
+      `card     ${card.name || '알 수 없음'}`,
       `class    ${card.cls} (${card.kind})`,
-      `measured ${card.ratio ? `${card.ratio.toFixed(1)} x the time of an RTX 4060 Ti` : 'not yet'}`,
-      `grade    ${n.quality ? `${n.quality} / sharp ${n.sharp} / ${n.lean ? 'lean' : 'full'}` : 'not yet'}`,
+      `measured ${card.ratio ? `${card.ratio.toFixed(1)} x the time of an RTX 4060 Ti` : '아직 없음'}`,
+      `grade    ${n.quality ? `${n.quality} / sharp ${n.sharp} / ${n.lean ? 'lean' : 'full'}` : '아직 없음'}`,
       `picture  ${n.size || '-'}, window ${innerWidth}x${innerHeight} @${+devicePixelRatio.toFixed(2)}`,
       `speed    ${rate(one)} fps, ${rate(five)} over 5 s, longest frame ${Math.round(Math.max(0, ...five.map((f) => f[1])))} ms`,
       `start    first picture ${s(card.seenAt)}, all ready ${s(card.builtAt)}`,
@@ -30,9 +30,9 @@ export function infoBox(root: HTMLElement): void {
   document.addEventListener('selectionchange', () => { const q = getSelection(); moving = !q || q.isCollapsed || !box.contains(q.anchorNode); });
   box.addEventListener('keydown', (e) => e.stopPropagation());
   copy.addEventListener('click', () => {
-    const say = (t: string): void => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1400); };
-    const byHand = (): void => { const r = document.createRange(); r.selectNodeContents(text); const q = getSelection(); q?.removeAllRanges(); q?.addRange(r); say(document.execCommand('copy') ? 'Copied' : 'Press Ctrl + C'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(report()).then(() => say('Copied'), byHand); else byHand();
+    const say = (t: string): void => { copy.textContent = t; setTimeout(() => { copy.textContent = '복사'; }, 1400); };
+    const byHand = (): void => { const r = document.createRange(); r.selectNodeContents(text); const q = getSelection(); q?.removeAllRanges(); q?.addRange(r); say(document.execCommand('copy') ? '복사됨' : 'Ctrl + C를 누르세요'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(report()).then(() => say('복사됨'), byHand); else byHand();
     copy.blur();
   });
 }

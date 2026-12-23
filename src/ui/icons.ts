@@ -32,19 +32,19 @@ export const TOOL_ICON: Record<ToolId, string> = {
 
 /** Name, one plain sentence, and the colour of the light in the explorer's lantern. */
 export const POWER: Record<ToolId, [name: string, line: string, colour: string]> = {
-  meteor: ['Meteor', 'Click, and look up', '#ff9550'],
-  volcano: ['Volcano', 'Click, then stand back', '#ff6a4a'],
-  twister: ['Twister', 'Hold, and lead it with your hand', '#cfd8c2'],
-  storm: ['Storm', 'Hold for lightning where you point', '#93b9ff'],
-  wave: ['Great wave', 'The sea steps back. Then it comes', '#56d3de'],
-  hole: ['Black hole', 'Hold, then let go', '#b897ff'],
-  life: ['Life', 'Click, and everything grows again', '#a2e070'],
-  mend: ['Rewind', 'Click the ruins: time runs backwards', '#ffd98a'],
-  feast: ['Festival', 'Night falls, and the lanterns rise', '#ffb45e'],
-  raise: ['Shape', 'Hold to raise the land, with Shift to sink it', '#e8bf84'],
-  dig: ['Sink', 'The land gives way', '#e8bf84'],
-  rain: ['Rain', 'A gentle shower', '#93b9ff'],
-  seed: ['Seed', 'Trees, by the handful', '#a2e070'],
+  meteor: ['운석', '클릭한 다음 하늘을 보세요', '#ff9550'],
+  volcano: ['화산', '클릭하고 뒤로 물러나세요', '#ff6a4a'],
+  twister: ['회오리', '클릭한 채 움직여 회오리를 이끄세요', '#cfd8c2'],
+  storm: ['폭풍', '클릭을 유지하면 가리킨 곳에 번개가 떨어져요', '#93b9ff'],
+  wave: ['거대한 파도', '바닷물이 물러난 뒤 거대한 파도가 밀려와요', '#56d3de'],
+  hole: ['블랙홀', '길게 클릭했다가 떼세요', '#b897ff'],
+  life: ['생명', '클릭하면 생명이 다시 자라나요', '#a2e070'],
+  mend: ['되감기', '폐허를 클릭하면 시간이 거꾸로 흘러요', '#ffd98a'],
+  feast: ['축제', '밤이 되면 등불이 떠올라요', '#ffb45e'],
+  raise: ['지형 빚기', '클릭을 유지해 땅을 높이세요. Shift를 누르면 낮아져요', '#e8bf84'],
+  dig: ['낮추기', '땅이 아래로 내려가요', '#e8bf84'],
+  rain: ['비', '가벼운 소나기가 내려요', '#93b9ff'],
+  seed: ['씨앗', '나무 씨앗을 한 움큼 뿌려요', '#a2e070'],
 };
 
 export const ICON = {

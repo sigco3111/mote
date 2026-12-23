@@ -10,7 +10,7 @@
   --st: env(safe-area-inset-top, 0px);
   --sl: env(safe-area-inset-left, 0px);
   --sr: env(safe-area-inset-right, 0px);
-  font: 500 14px/1.4 ui-sans-serif, system-ui, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 500 14px/1.4 ui-sans-serif, system-ui, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
   letter-spacing: .005em;
   -webkit-user-select: none;
   user-select: none;

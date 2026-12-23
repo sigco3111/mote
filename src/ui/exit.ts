@@ -22,7 +22,7 @@ export function wayOut(root: HTMLElement): HTMLElement | null {
   if (!location.pathname.includes('/play/') || window.self !== window.top) return null;
   const from = document.referrer, own = from.startsWith(location.origin + '/') && new URL(from).pathname !== location.pathname;
   const box = el('div', { id: 'exit', class: 'glass fade' }, '', root);
-  const a = el('a', { href: own ? from : '/', 'aria-label': 'Back', title: 'Back' }, ICON.close, box);
+  const a = el('a', { href: own ? from : '/', 'aria-label': '뒤로', title: '뒤로' }, ICON.close, box);
   a.addEventListener('click', (e) => {
     if (!own || history.length < 2 || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
