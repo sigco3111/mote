@@ -147,10 +147,4 @@ Techniques:
 
 ## License
 
-[MIT](LICENSE). Use it, change it and share it for any purpose, also commercially.
-
-The licence has one condition: keep the copyright line and the licence text together with the code.
-
-If you publish something made with it, I would also be glad if you named the source somewhere people can see it. This is a request, not a condition. You can copy this line:
-
-> Based on MOTE by Ediz Ege Mercan, https://github.com/EddizEge/mote
+[MIT](LICENSE). Keep the copyright and licence text with the code.
