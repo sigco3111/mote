@@ -28,8 +28,8 @@ export function sorry(): void {
   document.getElementById('oops')?.remove();
   const box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
   box.id = 'sorry'; box.setAttribute('role', 'alert');
-  p.textContent = 'The graphics chip gave up on the planet. Closing other tabs and programs can help.';
-  b.type = 'button'; b.textContent = 'Try again';
+  p.textContent = '그래픽 장치에서 행성 렌더링이 중단되었습니다. 다른 탭이나 프로그램을 닫고 다시 시도해 보세요.';
+  b.type = 'button'; b.textContent = '다시 시도';
   b.addEventListener('click', () => location.reload());
   box.append(p, b); document.getElementById('ui')!.append(box); b.focus({ preventScroll: true });
 }

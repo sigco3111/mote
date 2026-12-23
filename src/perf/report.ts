@@ -19,7 +19,7 @@ export function report(gl: GL, sim: Sim, memory: Memory): void {
   box.id = 'report';
   box.style.cssText = 'position:fixed;z-index:60;left:max(6px,env(safe-area-inset-left));top:calc(52px + env(safe-area-inset-top));max-width:calc(100vw - 12px);max-height:calc(100dvh - 110px);overflow:auto;padding:7px 9px;border-radius:8px;background:rgba(6,10,16,.78);color:#dfe8f2;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:pan-y';
   text.style.cssText = 'margin:0 0 6px;font:10.5px/1.36 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere';
-  for (const [b, t] of [[copy, 'Copy'], [fold, 'Hide']] as const) { b.type = 'button'; b.textContent = t; b.style.cssText = 'font:12px system-ui;min-height:32px;padding:4px 14px;margin-right:8px;border:1px solid #ffffff44;border-radius:7px;background:#ffffff18;color:inherit'; }
+  for (const [b, t] of [[copy, '복사'], [fold, '숨기기']] as const) { b.type = 'button'; b.textContent = t; b.style.cssText = 'font:12px system-ui;min-height:32px;padding:4px 14px;margin-right:8px;border:1px solid #ffffff44;border-radius:7px;background:#ffffff18;color:inherit'; }
   box.append(text, copy, fold); document.body.append(box);
 
   const list = gl.getSupportedExtensions() ?? [], missing = EXTRAS.filter(([n]) => !list.includes(n)), num = (k: number): number => { const v = gl.getParameter(k) as number | Int32Array; return typeof v === 'number' ? v : v?.[0] ?? 0; };
@@ -73,11 +73,11 @@ export function report(gl: GL, sim: Sim, memory: Memory): void {
   for (const e of ['mousedown', 'pointerdown', 'click', 'wheel', 'touchstart', 'touchmove']) box.addEventListener(e, (x) => x.stopPropagation(), { passive: true });
   box.addEventListener('keydown', (e) => e.stopPropagation());
   document.addEventListener('selectionchange', () => { const q = getSelection(); moving = !q || q.isCollapsed || !box.contains(q.anchorNode); });
-  fold.addEventListener('click', () => { const off = text.hidden = !text.hidden; copy.hidden = off; fold.textContent = off ? 'Info' : 'Hide'; });
+  fold.addEventListener('click', () => { const off = text.hidden = !text.hidden; copy.hidden = off; fold.textContent = off ? '진단 정보' : '숨기기'; });
   copy.addEventListener('click', () => {
-    const say = (t: string): void => { copy.textContent = t; setTimeout(() => { copy.textContent = 'Copy'; }, 1400); };
-    const byHand = (): void => { const r = document.createRange(); r.selectNodeContents(text); const q = getSelection(); q?.removeAllRanges(); q?.addRange(r); say(document.execCommand('copy') ? 'Copied' : 'Hold the text to copy it'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(report()).then(() => say('Copied'), byHand); else byHand();
+    const say = (t: string): void => { copy.textContent = t; setTimeout(() => { copy.textContent = '복사'; }, 1400); };
+    const byHand = (): void => { const r = document.createRange(); r.selectNodeContents(text); const q = getSelection(); q?.removeAllRanges(); q?.addRange(r); say(document.execCommand('copy') ? '복사됨' : 'Hold the text to copy it'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(report()).then(() => say('복사됨'), byHand); else byHand();
   });
 }
 
