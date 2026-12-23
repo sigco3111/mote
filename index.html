@@ -1,27 +1,27 @@
 <!doctype html>
 <!-- MOTE. Copyright (c) 2026 Ediz Ege Mercan. MIT License, full text at the end of this file. Source: https://github.com/EddizEge/mote -->
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="description" content="A tiny living planet in your hands. Throw meteors, raise volcanoes, open a black hole, then bring it all back. Every hill, wave and sound is made by code, in a single HTML file." />
+    <meta name="description" content="한 손에 들어오는 작은 행성. 운석을 떨어뜨리고 화산을 만들고 블랙홀을 열어 보세요. 시간을 되감아 전부 되돌릴 수도 있어요. 언덕과 파도와 소리를 모두 코드로 만들었습니다." />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="MOTE" />
-    <meta property="og:description" content="A tiny living planet in your hands. Throw meteors, raise volcanoes, open a black hole, then bring it all back." />
-    <meta property="og:url" content="https://lab.edizegemercan.com/play/mote/" />
-    <meta property="og:image" content="https://lab.edizegemercan.com/media/mote/og.jpg" />
+    <meta property="og:title" content="모트 | MOTE" />
+    <meta property="og:description" content="살아 숨 쉬는 작은 행성을 탐험하세요. 운석과 화산, 블랙홀을 만들고 시간을 되감아 보세요." />
+    <meta property="og:url" content="https://sigco3111.github.io/mote/" />
+    <meta property="og:image" content="https://sigco3111.github.io/mote/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A small figure by a lake watches a huge explosion rise over the village on the other shore." />
-    <meta name="twitter:image" content="https://lab.edizegemercan.com/media/mote/og.jpg" />
+    <meta property="og:image:alt" content="호숫가의 탐험가가 건너편 마을에서 솟구치는 폭발을 바라보는 장면" />
+    <meta name="twitter:image" content="https://sigco3111.github.io/mote/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='.35' stop-color='%23dfe9ea'/%3E%3Cstop offset='.8' stop-color='%23243a4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='15' cy='17' r='11' fill='url(%23g)'/%3E%3Ccircle cx='26' cy='7' r='3' fill='%23ffc97a'/%3E%3C/svg%3E" />
-    <title>MOTE</title>
+    <title>모트 | MOTE</title>
     <style>
       html, body { margin: 0; height: 100%; background: #000; color-scheme: dark; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
       canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
@@ -37,28 +37,29 @@
       @keyframes mark-in { from { opacity: 0; transform: translateY(10px); } }
       @keyframes mark-fade { from { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) { #mark g { animation-name: mark-fade; } }
-      #tag { position: absolute; left: 50%; top: calc(50% + min(74vw, 900px) * .078 + clamp(20px, 4.4vh, 44px)); width: min(88vw, 640px); margin: 0; transform: translate(-50%, 6px); text-align: center; font: 500 clamp(15px, 1.5vw, 20px)/1.4 system-ui, "Segoe UI", sans-serif; letter-spacing: .01em; text-wrap: balance; text-shadow: 0 1px 3px rgba(2, 4, 12, .7), 0 0 18px rgba(2, 4, 12, .6); opacity: 0; }
+      #tag { position: absolute; left: 50%; top: calc(50% + min(74vw, 900px) * .078 + clamp(20px, 4.4vh, 44px)); width: min(88vw, 640px); margin: 0; transform: translate(-50%, 6px); text-align: center; font: 500 clamp(15px, 1.5vw, 20px)/1.4 system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; letter-spacing: .01em; text-wrap: balance; text-shadow: 0 1px 3px rgba(2, 4, 12, .7), 0 0 18px rgba(2, 4, 12, .6); opacity: 0; }
       .no-title #mark, .no-title #load, .no-title #tag { display: none; }
-      #oops { position: absolute; left: 50%; top: calc(50% + min(74vw, 900px) * .078 + clamp(56px, 10vh, 104px)); transform: translateX(-50%); width: min(86vw, 460px); text-align: center; font: 500 15px/1.5 system-ui, "Segoe UI", sans-serif; color: #cfcac0; }
+      #ui:has(#oops) :is(#wait, #load, #tag, #two) { display: none !important; }
+      #oops { position: absolute; left: 50%; top: calc(50% + min(74vw, 900px) * .078 + clamp(56px, 10vh, 104px)); transform: translateX(-50%); width: min(86vw, 460px); text-align: center; font: 500 15px/1.5 system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; color: #cfcac0; }
     </style>
     <script>
       if (/[?&](play|clean)\b/.test(location.search)) document.documentElement.classList.add('no-title');
       // A broken start must never be a silent black page.
       addEventListener('error', function (e) {
         if (window.__ready || document.getElementById('oops')) return;
-        var gl = /webgl|float|gpu/i.test(e.message || ''), d = document.createElement('p');
+        var gl = /webgl|float|gpu|shader|draw_buffers|graphics/i.test(e.message || ''), d = document.createElement('p');
         d.id = 'oops';
-        d.textContent = gl ? 'MOTE needs WebGL2 and a graphics card the browser may use. A recent Chrome, Edge, Firefox or Safari on a computer will do.' : 'Something broke while the planet was being made. Reloading usually helps.';
+        d.textContent = gl ? '이 그래픽 환경에서는 모트의 3D 화면을 띄울 수 없어요. 브라우저의 그래픽 가속을 켜거나 다른 기기에서 다시 열어 보세요.' : '행성을 만드는 중에 문제가 생겼습니다. 페이지를 새로고침해 보세요.';
         document.documentElement.classList.remove('no-title');
         document.getElementById('ui').appendChild(d);
       });
     </script>
   </head>
   <body>
-    <canvas id="view" aria-label="MOTE, a small planet"></canvas>
+    <canvas id="view" aria-label="모트: 작은 행성"></canvas>
     <div id="ui">
       <div id="veil"></div>
-      <h1 id="mark" aria-label="MOTE" style="margin: 0">
+      <h1 id="mark" aria-label="모트" style="margin: 0">
         <svg viewBox="0 0 640 100" fill="none" stroke="#f4f1ea" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="8" aria-hidden="true">
           <defs>
             <linearGradient id="mk" x1="0" y1="0" x2="1" y2="1">
@@ -71,8 +72,8 @@
           <g><path d="M638 2.200H560.200V97.800H638M560.200 49H624" /></g>
         </svg>
       </h1>
-      <div id="load" role="progressbar" aria-label="Making the planet"><i></i></div>
-      <p id="tag">A tiny living planet, in your hands.</p>
+      <div id="load" role="progressbar" aria-label="행성 생성 중"><i></i></div>
+      <p id="tag">내 손 안에 살아 숨 쉬는 작은 행성.</p>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
